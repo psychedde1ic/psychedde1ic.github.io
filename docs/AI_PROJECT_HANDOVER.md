@@ -70,9 +70,9 @@ The owner explicitly likes the current website as it is and does not want major 
 ### Last known published commit
 At handover creation, latest known commit on `main` is:
 
-`33281122d6681068134bd6dfa5d388ada9b341c2` — `Record code validation and final audit status` (last verified handover commit before this follow-up).
+`80cdaa23db6ad85f892d7c7dfb6421fc7170a704` — `Keep handover aligned with latest roadmap decisions` (last verified handover commit before the final timeout-scope correction).
 
-The latest roadmap update is `8253e36d72ef57454ce81b44703c77c02e9e09d4`, which records the owner's confirmation that the current direct email and WhatsApp routes work. This handover follow-up creates a subsequent commit; re-read `main` / `git ls-remote` before relying on a SHA or making further changes.
+Subsequent commits refine the AI timeout and roadmap wording: `3826e1f875c175e5775ec1fa36e5aaf7ba497eef` and `061c5845ed3cea931683c556138eb5489026ca7a7`. This handover follow-up creates a subsequent commit; re-read `main` / `git ls-remote` before relying on a SHA or making further changes.
 
 ### VPS working copy (private)
 - Host: `v2202609425348527012` (Debian 13, SentinelX managed).
@@ -251,9 +251,11 @@ Owner authorised the reliability recommendations and the narrowly scoped Cloudfl
 ### Relevant repository commits in this remediation sequence
 - `505af80150dcd4dc99052c6cc31e786f74ecb66f` — bound public chat request-body reads.
 - `5c3ebc757dad18150b8930be6ed7dcc5e7ca4c51` — add timeout and correct contact form fallback comment.
+- `3826e1f875c175e5775ec1fa36e5aaf7ba497eef` — keep the AI timeout active through response-body parsing.
 - `df9518b9c71da54dd009060f9b9e4b5840840c18` — document public chat limits and verification steps.
 - `15df4ffaf42fea1cc6239ed7954cea69fa928588` — reconcile contact and AI integration documentation.
 - `7d402ce26b79886918e30307e5dd1b14cabe97c6` — update roadmap with verified integration audit status.
 - `4260b36b069c6376569e86afa8783ec4d2ddb721` — record reliability remediation validation results.
 - `8253e36d72ef57454ce81b44703c77c02e9e09d4` — record owner-confirmed working contact routes.
+- `061c5845ed3cea931683c556138eb5489026ca7a7` — clarify that the timeout covers response-body parsing.
 - The present handover follow-up is committed separately; verify the final remote `main` SHA before future work.
