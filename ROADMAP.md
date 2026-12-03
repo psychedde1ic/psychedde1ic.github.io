@@ -77,7 +77,7 @@ This roadmap is an execution guide, not a promise of delivery dates. Items are p
 ## Latest reliability-audit update — 2026-12-03
 
 - [x] Correct the contact-form JavaScript comment: an empty endpoint does not open an email application; it reports that no message was sent.
-- [x] Add a 15-second abort timeout to frontend AI requests so a stalled request does not leave chat input disabled indefinitely.
+- [x] Add a 15-second abort timeout covering the AI fetch and response-body parsing so a stalled request does not leave chat input disabled indefinitely.
 - [x] Change Worker request-body handling to enforce a 12,000-byte cap while streaming, including requests without a trustworthy `Content-Length`.
 - [x] Deploy the Worker with `ALLOWED_ORIGINS=https://psychedde1ic.github.io`; read back the live binding and confirm the existing `AI` and `CHAT_LIMITER` bindings remain present.
 - [ ] Resolve the remaining live chat failure: the browser interaction test displayed the prepared FAQ fallback after attempting a live question. The cause was not isolated; do not mark the AI integration end-to-end verified.
