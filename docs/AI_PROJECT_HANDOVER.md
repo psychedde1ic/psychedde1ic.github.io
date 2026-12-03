@@ -70,9 +70,9 @@ The owner explicitly likes the current website as it is and does not want major 
 ### Last known published commit
 At handover creation, latest known commit on `main` is:
 
-`3e64767227b342b93013d03ae21161da9317d3ec` — `Publish substantive research notes`
+`7d402ce26b79886918e30307e5dd1b14cabe97c6` — `Update roadmap with verified integration audit status` (last verified remote base immediately before this handover update).
 
-This is the last verified remote SHA in the current project context. Always check `git ls-remote` and local `git status` before relying on it.
+The handover update itself creates a subsequent commit. Re-read `main` / `git ls-remote` before relying on a SHA or making further changes.
 
 ### VPS working copy (private)
 - Host: `v2202609425348527012` (Debian 13, SentinelX managed).
@@ -103,29 +103,31 @@ Before pushing, inspect `git status`, `git diff`, branch and remote. Never force
 ## 5. Integrations and external state
 
 ### Cloudflare Workers AI public chat
-Known configuration from the project history:
+Verified deployment state as of 2026-12-03:
 - Worker: `quantcom-public-chat`.
 - Endpoint: `https://quantcom-public-chat.quantcomcapital.workers.dev/api/chat`.
 - Model configured: `@cf/zai-org/glm-4.7-flash`.
-- Worker bindings: `AI`, `CHAT_LIMITER`, `ALLOWED_ORIGINS`.
-- Repository config previously contained `https://psychedde1ic.github.io` in `ALLOWED_ORIGINS`.
-- Frontend calls the endpoint and has prepared FAQ fallback behaviour.
+- Live bindings read back from Cloudflare after deployment: `AI`, `CHAT_LIMITER` (10 requests / 60 seconds / location), and `ALLOWED_ORIGINS=https://psychedde1ic.github.io`.
+- Worker deployment ID returned by Cloudflare: `adbacff8b99247e19e2b34748530b984`.
+- Repository `wrangler.jsonc` and deployed allowlist are now aligned to the actual GitHub Pages origin. No custom-domain origin was added.
+- Worker source now enforces a 12,000-byte streamed request-body cap, including bodies without a reliable `Content-Length`.
+- Frontend now aborts a pending AI request after 15 seconds and uses the prepared FAQ fallback on failure.
 
-Important: repository configuration is not proof of deployed Worker configuration. Verify the deployed allowlist and test from the live Pages origin. CORS is not authentication. Rate limiting is approximate and should not be represented as a security boundary. Check current Cloudflare plan/usage limits; do not describe the free allocation as unlimited. The public assistant is for general public information, not personalised investment advice or confidential discussions.
+**End-to-end status: NOT VERIFIED / currently failing in the browser test.** A live browser interaction submitted a general firm-overview question but displayed the prepared FAQ fallback with the message that the AI assistant was temporarily unavailable. The root cause was not isolated. Attempts to probe the Worker with direct HTTP from the available external test environments were blocked by Cloudflare/network error responses (1010/1042), which are not evidence of the Worker's own HTTP status. Do not report the AI chat as working end-to-end until a valid-origin preflight and successful non-fallback answer are confirmed.
+
+CORS is not authentication. Rate limiting is approximate and local to Cloudflare locations, not a strict global quota. Do not describe the free allocation as unlimited. The public assistant is for general public information, not personalised investment advice or confidential discussions.
 
 Worker source/config: `cloudflare-ai-worker/`.
 
 ### Contact email and domain
-- Display alias: `info@quantcomcapital.com`.
-- Actual working destination historically used: `quantcomcapital@proton.me`.
-- The branded domain `quantcomcapital.com` had **not** been purchased/configured in the last confirmed state.
-- The branded address is a display alias only until a real domain/mailbox/forwarding route is configured. Do not claim it is a working inbox.
-- No custom domain DNS was changed in the previous deployment work.
+- The owner explicitly confirmed that the current direct email route works correctly. Treat this as owner-verified and do not question, change or reconfigure it without a new request.
+- The visible contact label is `info@quantcomcapital.com`; its link currently opens the owner's working contact destination. Do not infer or document DNS/mail-forwarding internals unless independently verified.
+- No custom-domain DNS change was made as part of this reliability work.
 
-### Contact form and live chat
-- Contact form was documented as not connected to a verified delivery endpoint. Check current `contact.html` and `docs/INTEGRATIONS.md` before making claims.
-- Chatwoot live-human inbox was not confirmed deployed.
-- Never tell visitors that a form or human chat is operational until a real end-to-end delivery test passes.
+### Contact form, WhatsApp and human chat
+- The owner explicitly confirmed that the existing WhatsApp route works correctly. Do not change or question its destination without a new request.
+- The separate contact form remains inactive: its `data-form-endpoint` is empty, it sends/stores nothing, and its status text directs visitors to the direct contact link. No Formspree endpoint has been supplied or tested.
+- Chatwoot live-human inbox is not confirmed deployed; there is no verified human handoff.
 
 ## 6. Related projects
 
@@ -139,10 +141,10 @@ Described on the portfolio as open-source research software for structured sport
 ## 7. Current roadmap snapshot
 
 See `ROADMAP.md` for the maintained checklist. Immediate recommended priorities:
-1. Manually QA all seven pages on desktop and mobile, including navigation, links, accessibility basics and chat widget.
-2. Verify the deployed Worker CORS allowlist and end-to-end chat from the live GitHub Pages origin.
-3. Review all social links; confirm each destination is valid and intended.
-4. Decide and configure a real contact-form delivery path, then test actual inbox delivery.
+1. Diagnose and resolve the remaining AI chat request failure; confirm successful preflight and a live AI answer from the GitHub Pages origin.
+2. Complete desktop/mobile browser QA across all seven pages, including responsive overflow, keyboard navigation, focus, accessibility and chat interactions.
+3. Review social links and destinations; do not alter owner-confirmed email or WhatsApp routes.
+4. Keep the contact form explicitly inactive until the owner supplies and approves a provider endpoint and privacy handling; then test actual inbox delivery.
 5. Add future research only as complete, reviewed, dated content with sources and limitations where applicable.
 6. Add project case studies only from verified public evidence.
 
@@ -219,3 +221,35 @@ Implementation commit: e8a7039b55428f739e7aa7ac98f635774723b1fc (Improve SEO met
 - Post-push GitHub Pages verification succeeded after deployment propagation: all seven HTML pages, sitemap, robots.txt, favicon and shared social image returned HTTP 200. Live page checks confirmed canonical/og:url consistency, Open Graph and Twitter metadata presence, and valid embedded JSON-LD. The first favicon request briefly returned 404 during Pages propagation; it subsequently returned HTTP 200 on retry.
 - The shared social image is the existing 1448x1086 PNG (approximately 1.5 MB); no new image-generation or image-processing dependency was added.
 - Google Search Console ownership, sitemap processing, indexing, search performance and live social-card rendering remain unverified and require separate checks.
+
+
+## 14. Reliability audit and remediation record — 2026-12-03
+
+Owner authorised the reliability recommendations and the narrowly scoped Cloudflare production configuration correction.
+
+### Changes committed to the website repository
+- `assets/js/main.js`: corrected the stale contact-form comment (an empty endpoint does not open an email client) and added a 15-second abort timeout to AI fetches. The prepared FAQ fallback remains the failure path.
+- `cloudflare-ai-worker/src/index.js`: replaced unbounded `request.text()` buffering with a streamed 12,000-byte request-body limit; rejects oversized declared lengths early and cancels a stream that exceeds the cap.
+- `cloudflare-ai-worker/README.md` and `docs/INTEGRATIONS.md`: reconciled deployed identity, request limits, form status, owner-confirmed direct routes, and the absence of a human Chatwoot inbox.
+- `ROADMAP.md`: records what was completed and what remains blocked.
+
+### Cloudflare production configuration
+- Deployed the updated Worker module through the Cloudflare API.
+- Read back the live settings and confirmed the `AI` and `CHAT_LIMITER` bindings remained present and the live `ALLOWED_ORIGINS` value is exactly `https://psychedde1ic.github.io`.
+- Deployment ID: `adbacff8b99247e19e2b34748530b984`.
+- No other origin, domain, DNS, route, secret, billing or rate-limit setting was changed.
+
+### Validation and outstanding issue
+- Live browser interaction opened the public contact page, opened the AI chat and submitted a general firm-overview question. The widget rendered and returned its prepared FAQ fallback, not a live AI answer. This confirms the fallback path but means end-to-end AI success remains unverified and needs diagnosis.
+- Direct HTTP probes from the available test environments were blocked by Cloudflare/network responses 1010/1042; those responses cannot be attributed to Worker application logic.
+- The browser automation runtime lacked Playwright for scripted viewport/console testing. Browser interaction was limited to the public contact page and chat UI; complete responsive, keyboard and accessibility QA remains open.
+- Contact form was not submitted; its inactive status was verified from the live page. No contact routes were changed.
+- No GitHub review, issue or comment was posted.
+
+### Relevant repository commits in this remediation sequence
+- `505af80150dcd4dc99052c6cc31e786f74ecb66f` — bound public chat request-body reads.
+- `5c3ebc757dad18150b8930be6ed7dcc5e7ca4c51` — add timeout and correct contact form fallback comment.
+- `df9518b9c71da54dd009060f9b9e4b5840840c18` — document public chat limits and verification steps.
+- `15df4ffaf42fea1cc6239ed7954cea69fa928588` — reconcile contact and AI integration documentation.
+- `7d402ce26b79886918e30307e5dd1b14cabe97c6` — update roadmap with verified integration audit status.
+- The present handover edit is committed separately; verify the final remote `main` SHA before future work.
