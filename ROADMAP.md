@@ -35,7 +35,8 @@ This roadmap is an execution guide, not a promise of delivery dates. Items are p
 - [x] Add a lightweight SVG favicon without changing the approved visual design.
 - [ ] Verify Google Search Console ownership, sitemap processing and indexing after publication.
 - [ ] Perform manual browser QA across desktop, iOS and Android, including navigation, layout, links, keyboard use and chat widget.
-- [ ] Verify every public social link and contact route; correct any placeholder or invalid destination.
+- [x] Owner confirmed the current direct email and WhatsApp routes work; preserve both destinations unless asked to change them.
+- [ ] Review the remaining public social/profile links and confirm each destination is valid and intended.
 
 ## Phase 2 — Content and evidence
 
@@ -69,7 +70,7 @@ This roadmap is an execution guide, not a promise of delivery dates. Items are p
 
 - [ ] Decide whether to purchase and use `quantcomcapital.com`; no ownership or DNS configuration is currently assumed.
 - [ ] If acquired, configure DNS and TLS deliberately, verify redirects/canonical URLs and update sitemap and metadata.
-- [ ] Configure a real `info@quantcomcapital.com` mailbox or forwarding route before representing it as an operational receiving address.
+- [ ] If the owner elects to change or formalise the branded domain/mail setup, verify domain ownership, DNS and mail routing before documenting infrastructure details. The current direct email route is owner-confirmed working; do not alter it as part of routine maintenance.
 - [ ] Review privacy, cookies, data retention and jurisdiction-specific legal obligations before adding analytics, forms or user-data collection.
 - [ ] Establish a lightweight release checklist and periodic link/security/content review.
 
