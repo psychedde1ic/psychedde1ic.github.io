@@ -70,9 +70,9 @@ The owner explicitly likes the current website as it is and does not want major 
 ### Last known published commit
 At handover creation, latest known commit on `main` is:
 
-`4026f9e11e5bdd350b8fd30bf1097b5697e5ec84` — `Record reliability remediation and verified external state` (last verified handover commit before the latest validation-record updates).
+`33281122d6681068134bd6dfa5d388ada9b341c2` — `Record code validation and final audit status` (last verified handover commit before this follow-up).
 
-The latest roadmap validation update is `4260b36b069c6376569e86afa8783ec4d2ddb721`. This handover follow-up creates a subsequent commit; re-read `main` / `git ls-remote` before relying on a SHA or making further changes.
+The latest roadmap update is `8253e36d72ef57454ce81b44703c77c02e9e09d4`, which records the owner's confirmation that the current direct email and WhatsApp routes work. This handover follow-up creates a subsequent commit; re-read `main` / `git ls-remote` before relying on a SHA or making further changes.
 
 ### VPS working copy (private)
 - Host: `v2202609425348527012` (Debian 13, SentinelX managed).
@@ -255,4 +255,5 @@ Owner authorised the reliability recommendations and the narrowly scoped Cloudfl
 - `15df4ffaf42fea1cc6239ed7954cea69fa928588` — reconcile contact and AI integration documentation.
 - `7d402ce26b79886918e30307e5dd1b14cabe97c6` — update roadmap with verified integration audit status.
 - `4260b36b069c6376569e86afa8783ec4d2ddb721` — record reliability remediation validation results.
+- `8253e36d72ef57454ce81b44703c77c02e9e09d4` — record owner-confirmed working contact routes.
 - The present handover follow-up is committed separately; verify the final remote `main` SHA before future work.
