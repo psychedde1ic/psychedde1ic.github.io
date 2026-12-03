@@ -70,9 +70,9 @@ The owner explicitly likes the current website as it is and does not want major 
 ### Last known published commit
 At handover creation, latest known commit on `main` is:
 
-`7d402ce26b79886918e30307e5dd1b14cabe97c6` — `Update roadmap with verified integration audit status` (last verified remote base immediately before this handover update).
+`4026f9e11e5bdd350b8fd30bf1097b5697e5ec84` — `Record reliability remediation and verified external state` (last verified handover commit before the latest validation-record updates).
 
-The handover update itself creates a subsequent commit. Re-read `main` / `git ls-remote` before relying on a SHA or making further changes.
+The latest roadmap validation update is `4260b36b069c6376569e86afa8783ec4d2ddb721`. This handover follow-up creates a subsequent commit; re-read `main` / `git ls-remote` before relying on a SHA or making further changes.
 
 ### VPS working copy (private)
 - Host: `v2202609425348527012` (Debian 13, SentinelX managed).
@@ -242,6 +242,8 @@ Owner authorised the reliability recommendations and the narrowly scoped Cloudfl
 ### Validation and outstanding issue
 - Live browser interaction opened the public contact page, opened the AI chat and submitted a general firm-overview question. The widget rendered and returned its prepared FAQ fallback, not a live AI answer. This confirms the fallback path but means end-to-end AI success remains unverified and needs diagnosis.
 - Direct HTTP probes from the available test environments were blocked by Cloudflare/network responses 1010/1042; those responses cannot be attributed to Worker application logic.
+- Local validation on the VPS passed `node --check` for both updated `assets/js/main.js` and `cloudflare-ai-worker/src/index.js`.
+- Local Worker-handler tests with mocked AI/rate-limit bindings passed: approved-origin preflight 204, valid request 200, unapproved origin 403 and oversized body 413. These are isolated handler tests and do not prove the live Cloudflare AI provider is responding.
 - The browser automation runtime lacked Playwright for scripted viewport/console testing. Browser interaction was limited to the public contact page and chat UI; complete responsive, keyboard and accessibility QA remains open.
 - Contact form was not submitted; its inactive status was verified from the live page. No contact routes were changed.
 - No GitHub review, issue or comment was posted.
@@ -252,4 +254,5 @@ Owner authorised the reliability recommendations and the narrowly scoped Cloudfl
 - `df9518b9c71da54dd009060f9b9e4b5840840c18` — document public chat limits and verification steps.
 - `15df4ffaf42fea1cc6239ed7954cea69fa928588` — reconcile contact and AI integration documentation.
 - `7d402ce26b79886918e30307e5dd1b14cabe97c6` — update roadmap with verified integration audit status.
-- The present handover edit is committed separately; verify the final remote `main` SHA before future work.
+- `4260b36b069c6376569e86afa8783ec4d2ddb721` — record reliability remediation validation results.
+- The present handover follow-up is committed separately; verify the final remote `main` SHA before future work.
