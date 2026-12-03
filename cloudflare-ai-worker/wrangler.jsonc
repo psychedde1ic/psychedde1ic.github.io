@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "quantcom-public-chat",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-03",
+  "ai": { "binding": "AI" },
+  "ratelimits": [
+    {
+      "name": "CHAT_LIMITER",
+      "namespace_id": "731204",
+      "simple": { "limit": 10, "period": 60 }
+    }
+  ],
+  "vars": {
+    "ALLOWED_ORIGINS": "https://psychedde1ic.github.io"
+  }
+}
