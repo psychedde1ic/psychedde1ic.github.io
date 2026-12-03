@@ -5,6 +5,7 @@ A multi-page personal website for Minhajul Abedin, a Quantitative Algorithmic Tr
 ## Project continuity and roadmap
 - [`ROADMAP.md`](ROADMAP.md) — prioritised project roadmap and release acceptance checklist.
 - [`docs/AI_PROJECT_HANDOVER.md`](docs/AI_PROJECT_HANDOVER.md) — operational handover for future AI/LLM and human maintainers.
+- [`docs/CHANGE_GOVERNANCE.md`](docs/CHANGE_GOVERNANCE.md) — mandatory AI change-control, validation, preview, approval and deployment policy.
 - [`PROFILE_README.md`](PROFILE_README.md) — prepared GitHub profile README content; copy it to the separate `psychedde1ic/psychedde1ic` profile repository if that repository is used for the public profile.
 
 ## Pages

@@ -6,6 +6,8 @@
 
 ## 1. Operating instructions for the next AI
 
+**Mandatory policy:** Read and obey [`CHANGE_GOVERNANCE.md`](CHANGE_GOVERNANCE.md) before every change. It defines the approved design baseline, change classes, owner-approval gates, mandatory validation, preview, deployment and rollback requirements. Never deploy unvalidated changes.
+
 You are a project maintainer and independent reviewer, not the owner or spokesperson. Work only within the user's explicit scope. Never publish GitHub reviews, issues, comments or feedback on the owner's behalf. Provide review feedback in chat.
 
 Before editing:
@@ -43,6 +45,9 @@ Keep these arrangements distinct. Do not imply ownership of, or management of, p
 Never invent or imply AUM, returns, audited performance, a verified track record, licensing, regulatory status, client mandates, legal entity details, custody arrangements, external capital terms, production-readiness or independent audit status. Do not convert a project description or a test into proof of deployment or commercial use. Ask the owner for evidence and approval before adding such claims.
 
 ## 3. Design and content system
+
+### Approved design baseline / freeze
+The owner explicitly likes the current website as it is and does not want major design changes. Treat the current live appearance as approved and frozen. No redesign, broad restyle, layout restructuring, new framework or major feature without a written proposal and explicit owner approval. Minor fixes must preserve the established visual identity. Follow `docs/CHANGE_GOVERNANCE.md`.
 
 - Visual direction: pure black background; restrained green/cyan/amber/white; terminal-inspired details; sleek and responsive.
 - Typography: Space Grotesk / Inter / IBM Plex Mono with system fallbacks (check current CSS before changing).
@@ -194,3 +199,7 @@ Whenever a material change is made, update this document with:
 - new owner decisions and outstanding blockers.
 
 If a fact cannot be re-verified, label it **last known** and provide the verification step. Do not silently convert an old status into a current fact.
+
+## 12. Standing change-control decision
+
+Effective 2026-12-03, every change must be validated before deployment. Major design/architecture/feature work requires a proposal and explicit owner approval before implementation, followed by preview review and explicit deployment approval. The existing website design is the approved baseline. See `docs/CHANGE_GOVERNANCE.md` for the complete mandatory policy.
