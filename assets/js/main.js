@@ -17,7 +17,7 @@ if (toggle && nav) {
 document.querySelectorAll('[data-year]').forEach(node => node.textContent = new Date().getFullYear());
 
 // Static-site contact form. Configure data-form-endpoint with a verified Formspree
-// endpoint to enable direct delivery; without one, the visitor's email app is used.
+// endpoint to enable direct delivery. Without one, submissions are not sent.
 const contactForm = document.querySelector('#contact-form');
 if (contactForm) {
   contactForm.addEventListener('submit', async event => {
@@ -112,11 +112,19 @@ if (chatRoot) {
     if (AI_CHAT_ENDPOINT) {
       conversation.push({ role: 'user', content: clean });
       try {
-        const response = await fetch(AI_CHAT_ENDPOINT, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ messages: conversation.slice(-8) })
-        });
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 15000);
+        let response;
+        try {
+          response = await fetch(AI_CHAT_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ messages: conversation.slice(-8) }),
+            signal: controller.signal
+          });
+        } finally {
+          clearTimeout(timeoutId);
+        }
         if (!response.ok) throw new Error(`Chat service returned ${response.status}`);
         const payload = await response.json();
         if (typeof payload.answer !== 'string' || !payload.answer.trim()) throw new Error('Empty assistant response');
