@@ -203,3 +203,17 @@ If a fact cannot be re-verified, label it **last known** and provide the verific
 ## 12. Standing change-control decision
 
 Effective 2026-12-03, every change must be validated before deployment. Major design/architecture/feature work requires a proposal and explicit owner approval before implementation, followed by preview review and explicit deployment approval. The existing website design is the approved baseline. See `docs/CHANGE_GOVERNANCE.md` for the complete mandatory policy.
+
+
+## 13. SEO metadata implementation
+
+Implementation commit: e8a7039b55428f739e7aa7ac98f635774723b1fc (Improve SEO metadata and social previews).
+
+- Added a page-specific canonical URL, Open Graph metadata and Twitter/X large-image card metadata to all seven HTML pages.
+- Added Person and WebSite JSON-LD to the homepage and Organization JSON-LD to the Quantcom Capital page. Structured data contains only approved public identity and firm information.
+- Added assets/images/favicon.svg and referenced it from all seven pages.
+- Changed the homepage sitemap entry from /index.html to /, and added the absolute sitemap URL to robots.txt.
+- Reused the existing homepage visual as the social preview image; no new third-party service or data collection was introduced.
+- Validation completed: HTML parser checks across all seven pages; canonical/OG/Twitter consistency checks; JSON-LD JSON parsing; local link/asset existence; sitemap and favicon XML parsing; seven sitemap URL count; robots.txt sitemap declaration; git diff --check; node --check assets/js/main.js; private loopback HTTP preview returned HTTP 200 for all seven pages and the metadata/image assets.
+- No CSS or JavaScript was changed. No browser engine was installed on the VPS, so pixel-level desktop/mobile screenshot review was not performed.
+- Google Search Console ownership, sitemap processing, indexing, search performance and live social-card rendering remain unverified and require separate checks after Pages publication.
