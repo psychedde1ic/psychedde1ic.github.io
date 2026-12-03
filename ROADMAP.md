@@ -50,8 +50,9 @@ This roadmap is an execution guide, not a promise of delivery dates. Items are p
 
 - [x] Add a site-wide public-information AI chat interface.
 - [x] Add a Cloudflare Worker integration in the repository and document its endpoint/configuration.
-- [ ] Verify the deployed Worker origin allowlist accepts `https://psychedde1ic.github.io`.
-- [ ] Test live chat end-to-end from the published site, including rate limiting, invalid input, oversized requests and AI failure fallback.
+- [x] Align the deployed Worker `ALLOWED_ORIGINS` binding with the actual GitHub Pages origin `https://psychedde1ic.github.io`; the live Cloudflare settings were read back and confirmed after deployment.
+- [ ] Verify a successful HTTP preflight and AI chat response from the published site. A live browser test currently reaches the prepared FAQ fallback, so end-to-end AI success is not yet established.
+- [ ] Complete the remaining Worker negative-path checks: unapproved origin, malformed/oversized input, invalid message schema, rate limiting and provider-failure handling.
 - [ ] Confirm Cloudflare usage limits, billing/plan constraints and monitoring ownership.
 - [ ] Configure a real contact-form delivery endpoint only after the destination, privacy notice and spam protection are confirmed.
 - [ ] Test actual delivery to the intended inbox; do not infer delivery from a successful front-end submission.
@@ -71,6 +72,16 @@ This roadmap is an execution guide, not a promise of delivery dates. Items are p
 - [ ] Configure a real `info@quantcomcapital.com` mailbox or forwarding route before representing it as an operational receiving address.
 - [ ] Review privacy, cookies, data retention and jurisdiction-specific legal obligations before adding analytics, forms or user-data collection.
 - [ ] Establish a lightweight release checklist and periodic link/security/content review.
+
+## Latest reliability-audit update — 2026-12-03
+
+- [x] Correct the contact-form JavaScript comment: an empty endpoint does not open an email application; it reports that no message was sent.
+- [x] Add a 15-second abort timeout to frontend AI requests so a stalled request does not leave chat input disabled indefinitely.
+- [x] Change Worker request-body handling to enforce a 12,000-byte cap while streaming, including requests without a trustworthy `Content-Length`.
+- [x] Deploy the Worker with `ALLOWED_ORIGINS=https://psychedde1ic.github.io`; read back the live binding and confirm the existing `AI` and `CHAT_LIMITER` bindings remain present.
+- [ ] Resolve the remaining live chat failure: the browser interaction test displayed the prepared FAQ fallback after attempting a live question. The cause was not isolated; do not mark the AI integration end-to-end verified.
+- [ ] Complete real-browser desktop/mobile, keyboard, accessibility and navigation regression testing. The browser check confirmed the contact page and chat UI render, but did not complete responsive/keyboard coverage.
+- [x] Reconcile `docs/INTEGRATIONS.md` and `cloudflare-ai-worker/README.md` with the current form, Worker and human-chat status.
 
 ## Release acceptance checklist
 
