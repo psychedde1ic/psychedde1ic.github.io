@@ -2,6 +2,11 @@
 
 A multi-page personal website for Minhajul Abedin, a Quantitative Algorithmic Trader, Developer and Market Analyst, and founder of Quantcom Capital. The visual system uses a pure-black background, restrained muted-green accents and subtle terminal details.
 
+## Project continuity and roadmap
+- [`ROADMAP.md`](ROADMAP.md) — prioritised project roadmap and release acceptance checklist.
+- [`docs/AI_PROJECT_HANDOVER.md`](docs/AI_PROJECT_HANDOVER.md) — operational handover for future AI/LLM and human maintainers.
+- [`PROFILE_README.md`](PROFILE_README.md) — prepared GitHub profile README content; copy it to the separate `psychedde1ic/psychedde1ic` profile repository if that repository is used for the public profile.
+
 ## Pages
 - `index.html` — homepage
 - `about.html` — background and approach

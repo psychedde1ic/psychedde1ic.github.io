@@ -1,0 +1,86 @@
+# Project Roadmap
+
+**Owner:** Minhajul Abedin  
+**Portfolio:** https://psychedde1ic.github.io/  
+**Website repository:** https://github.com/psychedde1ic/psychedde1ic.github.io  
+**Last updated:** 2026-12-03
+
+This roadmap is an execution guide, not a promise of delivery dates. Items are prioritised by dependencies and readiness. Do not mark an item complete without evidence in the repository or a verified external system.
+
+## North-star outcomes
+
+1. Maintain an accurate, professional public profile for Minhajul Abedin and Quantcom Capital.
+2. Publish useful research and technical material rather than placeholder content.
+3. Present related projects accurately without implying unverified maturity, results or production status.
+4. Keep public contact and AI-assistant integrations safe, tested and transparent.
+5. Make the project straightforward for another maintainer or AI agent to continue.
+
+## Status key
+
+- **Done** — implemented and committed; live behaviour may still need separate verification.
+- **Next** — recommended next work, not yet completed.
+- **Blocked** — requires an external account, decision, evidence or configuration.
+
+## Phase 1 — Public foundation
+
+- [x] Publish multi-page personal website on GitHub Pages from `main` / repository root.
+- [x] Establish black, terminal-inspired visual system with restrained green accents.
+- [x] Add Home, About, Quantcom Capital, Expertise, Projects, Research and Contact pages.
+- [x] Add responsive navigation, accessibility basics and shared JavaScript.
+- [x] Replace Research page placeholders with three substantive educational notes.
+- [x] Add static-site metadata files (`.nojekyll`, `robots.txt`, `sitemap.xml`).
+- [ ] Perform manual browser QA across desktop, iOS and Android, including navigation, layout, links, keyboard use and chat widget.
+- [ ] Verify every public social link and contact route; correct any placeholder or invalid destination.
+
+## Phase 2 — Content and evidence
+
+- [x] Publish introductory research notes on market structure, strategy evaluation and trading-system risk controls.
+- [ ] Add dated research articles only when there is a complete, reviewed article to publish.
+- [ ] Add sources, methodology, assumptions, limitations and publication/update dates to substantive research where relevant.
+- [ ] Add project case studies with problem, scope, architecture, decisions, tests and verifiable outcomes.
+- [ ] Add public screenshots or diagrams only when they accurately represent the actual systems and are safe to disclose.
+- [ ] Review biography, firm descriptions and project statements for accuracy before each major content release.
+
+## Phase 3 — Contact and public assistant
+
+- [x] Add a site-wide public-information AI chat interface.
+- [x] Add a Cloudflare Worker integration in the repository and document its endpoint/configuration.
+- [ ] Verify the deployed Worker origin allowlist accepts `https://psychedde1ic.github.io`.
+- [ ] Test live chat end-to-end from the published site, including rate limiting, invalid input, oversized requests and AI failure fallback.
+- [ ] Confirm Cloudflare usage limits, billing/plan constraints and monitoring ownership.
+- [ ] Configure a real contact-form delivery endpoint only after the destination, privacy notice and spam protection are confirmed.
+- [ ] Test actual delivery to the intended inbox; do not infer delivery from a successful front-end submission.
+- [ ] Decide whether a live-human chat channel is required; Chatwoot is optional and is not currently confirmed as deployed.
+
+## Phase 4 — Project portfolio and technical credibility
+
+- [ ] Create public project summaries for Quantcom Blackbox and Quantcom Sports Research OS using verified repository facts.
+- [ ] Link architecture, test reports, security notes and release history where those materials are public and approved.
+- [ ] Separate implemented features from proposals, experiments and future plans.
+- [ ] Publish metrics or performance only when independently verified, clearly scoped and accompanied by methodology and limitations.
+
+## Phase 5 — Domain and operational maturity
+
+- [ ] Decide whether to purchase and use `quantcomcapital.com`; no ownership or DNS configuration is currently assumed.
+- [ ] If acquired, configure DNS and TLS deliberately, verify redirects/canonical URLs and update sitemap and metadata.
+- [ ] Configure a real `info@quantcomcapital.com` mailbox or forwarding route before representing it as an operational receiving address.
+- [ ] Review privacy, cookies, data retention and jurisdiction-specific legal obligations before adding analytics, forms or user-data collection.
+- [ ] Establish a lightweight release checklist and periodic link/security/content review.
+
+## Release acceptance checklist
+
+- [ ] Changes are limited to the intended files and do not overwrite unrelated work.
+- [ ] HTML parses; JavaScript passes `node --check`; `git diff --check` passes.
+- [ ] Internal links and asset paths resolve.
+- [ ] No secrets, private keys, credentials, personal client data or confidential trading information are committed.
+- [ ] Public statements are factual, supportable and reviewed.
+- [ ] Relevant pages are manually checked at mobile and desktop widths.
+- [ ] GitHub Pages deployment is verified after push; do not equate a successful Git push with a successful Pages build.
+- [ ] External integrations are tested independently; repository configuration alone does not prove deployment state.
+
+## Explicit non-goals unless the owner approves
+
+- Do not publish AUM, returns, audited performance, client names, mandates, licences or regulatory claims without verified evidence and explicit approval.
+- Do not imply ownership or management of proprietary trading firms' capital.
+- Do not expose private VPS services or change Nginx, DNS, firewall or production infrastructure as part of routine website work.
+- Do not add analytics, tracking, cookies, mailing lists or third-party data collection without an explicit decision and appropriate disclosures.
