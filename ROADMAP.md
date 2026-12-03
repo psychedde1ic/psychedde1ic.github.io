@@ -82,6 +82,8 @@ This roadmap is an execution guide, not a promise of delivery dates. Items are p
 - [ ] Resolve the remaining live chat failure: the browser interaction test displayed the prepared FAQ fallback after attempting a live question. The cause was not isolated; do not mark the AI integration end-to-end verified.
 - [ ] Complete real-browser desktop/mobile, keyboard, accessibility and navigation regression testing. The browser check confirmed the contact page and chat UI render, but did not complete responsive/keyboard coverage.
 - [x] Reconcile `docs/INTEGRATIONS.md` and `cloudflare-ai-worker/README.md` with the current form, Worker and human-chat status.
+- [x] Run `node --check` on the updated frontend and Worker modules; both passed.
+- [x] Run local Worker-handler logic tests with mocked AI/rate-limit bindings: approved-origin preflight (204), valid request (200), unapproved origin (403) and oversized body (413) all passed. These tests validate handler logic, not the live Cloudflare AI provider.
 
 ## Release acceptance checklist
 
