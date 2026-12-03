@@ -114,19 +114,19 @@ if (chatRoot) {
       try {
         const controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), 15000);
-        let response;
+        let payload;
         try {
-          response = await fetch(AI_CHAT_ENDPOINT, {
+          const response = await fetch(AI_CHAT_ENDPOINT, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ messages: conversation.slice(-8) }),
             signal: controller.signal
           });
+          if (!response.ok) throw new Error(`Chat service returned ${response.status}`);
+          payload = await response.json();
         } finally {
           clearTimeout(timeoutId);
         }
-        if (!response.ok) throw new Error(`Chat service returned ${response.status}`);
-        const payload = await response.json();
         if (typeof payload.answer !== 'string' || !payload.answer.trim()) throw new Error('Empty assistant response');
         reply = payload.answer.trim();
         conversation.push({ role: 'assistant', content: reply });
