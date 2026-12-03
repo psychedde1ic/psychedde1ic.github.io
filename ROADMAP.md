@@ -29,6 +29,11 @@ This roadmap is an execution guide, not a promise of delivery dates. Items are p
 - [x] Add responsive navigation, accessibility basics and shared JavaScript.
 - [x] Replace Research page placeholders with three substantive educational notes.
 - [x] Add static-site metadata files (`.nojekyll`, `robots.txt`, `sitemap.xml`).
+- [x] Add page-specific canonical URLs, Open Graph and Twitter/X card metadata across all seven pages.
+- [x] Add verified-claim-only Person, WebSite and Organization JSON-LD to the relevant pages.
+- [x] Add the sitemap declaration to robots.txt and make the sitemap homepage URL consistent with the root canonical.
+- [x] Add a lightweight SVG favicon without changing the approved visual design.
+- [ ] Verify Google Search Console ownership, sitemap processing and indexing after publication.
 - [ ] Perform manual browser QA across desktop, iOS and Android, including navigation, layout, links, keyboard use and chat widget.
 - [ ] Verify every public social link and contact route; correct any placeholder or invalid destination.
 

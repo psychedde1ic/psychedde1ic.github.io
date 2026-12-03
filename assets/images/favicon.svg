@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Minhajul Abedin monogram">
+  <rect width="64" height="64" rx="12" fill="#000000"/>
+  <path d="M13 47V17h7l12 16 12-16h7v30h-8V30L32 43 21 30v17z" fill="#91b99a"/>
+  <path d="M49 49 57 15" fill="none" stroke="#62c6bd" stroke-width="3" stroke-linecap="round"/>
+</svg>

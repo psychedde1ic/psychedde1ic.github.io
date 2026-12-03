@@ -38,6 +38,15 @@ The firm page is intentionally concise and founder-led. It explains the research
 5. Confirm email and social links.
 6. Obtain jurisdiction-specific legal advice before offering investment services, accepting capital or communicating investment opportunities.
 
+## Search and social metadata
+
+- Each public page has a page-specific title, meta description and canonical URL.
+- Open Graph and Twitter/X large-image card metadata are provided on all seven pages.
+- The homepage publishes Person and WebSite JSON-LD; the Quantcom Capital page publishes Organization JSON-LD. Structured data is limited to verified public identity and firm descriptions.
+- robots.txt advertises the sitemap at https://psychedde1ic.github.io/sitemap.xml; the sitemap uses the root URL as the homepage canonical.
+- The shared social preview image reuses assets/images/home-quant-visual.png; the SVG favicon is assets/images/favicon.svg.
+- Search Console ownership, indexing and search performance must be verified separately; repository metadata does not prove that pages are indexed.
+
 ## Implementation
 - Semantic HTML, responsive CSS and vanilla JavaScript; no build step required.
 - Keyboard skip link, focus styles, mobile navigation and reduced-motion support.
