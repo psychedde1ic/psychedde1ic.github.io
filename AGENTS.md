@@ -1,0 +1,3 @@
+# Agent engineering instructions
+
+Read [governance foundation](.governance/FOUNDATION.md) and [candidate policy](.governance/policy.json) before planning or editing. Discover and preserve existing repository-specific instructions, handover, architecture, tests and owner restrictions. Where rules conflict, stop and request clarification; do not weaken existing controls. The candidate policy grants no operational authority. Verify live Git state, scope work to a feature branch, record exact test evidence, and require independent review and applicable owner approval before merging or consequential actions.
