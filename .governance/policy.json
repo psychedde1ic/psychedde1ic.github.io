@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "policy_version": "0.1.0-candidate",
+  "repository": "psychedde1ic.github.io",
+  "status": "advisory",
+  "controls": [
+    "GOV-01",
+    "GOV-02",
+    "GOV-03",
+    "GOV-04",
+    "GOV-05",
+    "GOV-06",
+    "GOV-07",
+    "GOV-08",
+    "GOV-09",
+    "GOV-10"
+  ],
+  "risk_levels": {
+    "R0": "read-only",
+    "R1": "low-risk documentation",
+    "R2": "feature engineering",
+    "R3": "sensitive changes",
+    "R4": "protected merge or production",
+    "R5": "critical or financial execution"
+  },
+  "approval_required": [
+    "protected_merge",
+    "production_change",
+    "credential_change",
+    "destructive_action",
+    "financial_execution",
+    "new_expenditure",
+    "policy_exception"
+  ],
+  "evidence_required": [
+    "task_id",
+    "base_revision",
+    "tested_revision",
+    "commands",
+    "exit_statuses",
+    "limitations"
+  ],
+  "independent_review_required": true,
+  "open_source_first": true,
+  "default_authority": "deny",
+  "enforcement": "not_qualified"
+}
